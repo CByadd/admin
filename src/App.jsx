@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
 import * as XLSX from 'xlsx';
 
-const socket = io('https://backend-server-1-t3jl.onrender.com');
+const socket = io('https://backend-server-yw8x.onrender.com');
 
 function App() {
   const [scores, setScores] = useState([]);
