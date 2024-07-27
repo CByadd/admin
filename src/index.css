@@ -1,7 +1,16 @@
 
 *{
   margin: 0;
+  padding: 0;
   box-sizing: 0;
+  -webkit-tap-highlight-color:  rgba(255, 255, 255, 0);
+}
+
+
+
+@font-face {
+  font-family: trap;
+  src: url(./Trap.otf);
 }
 
 body{
@@ -12,78 +21,135 @@ body{
   justify-content: center;
   align-items: center;
   position: relative;
-  background: red;
+  background: rgb(255, 255, 255);
   position: relative;
-  overflow: hidden;
+  overflow-x: hidden;
+  font-family: trap;
 }
 
 .maincontainer{
   width: 100dvw;
-  height: 100dvh;
+  height: 100%;
   display: flex;
   position: relative;
   flex-direction: column;
   /* justify-content: center; */
   align-items: center;
   background: white;
+  overflow-x: hidden;
+  position: relative;
 
 }
 
-.maincontainer h1{
-  margin-top: 3rem;
-  font-size: 40px;
-}
 
-.maincontainer p{
-  margin-top: 2rem;
-  font-size: 25px;
-}
-
-
-.score-container{
+.navbar{
+  display: flex;
   width: 90%;
-  height: 100%;
-  overflow: hidden;
-  overflow-y: auto;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1rem;
+  height: 80px;
+  /* background: cyan; */
+  position: sticky;
+  top: 0;
+}
+
+.navbar h1{
+  font-size: 1.5rem;
+}
+
+.navbar button{
+  width: 40%;
+  height: 70%;
+  border-radius: 10px;
+  border: none;
+  font-size: .9rem;
+  font-family: trap;
+  background: black;
+  color: white;
+  transition: .3s ease;
+  cursor: pointer;
+}
+
+
+
+
+.detailsbox{
+  background: rgb(255, 255, 255);
+  width: 95%;
+  padding: 10px;
+  font-size: 8px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border: 2px solid black;
+}
+
+.detailsbox h4{
+  font-size: 1rem;
+  /* margin-bottom: 1rem; */
+}
+
+.detailsbox p span{
+font-size: large;
+}
+
+.mark{
+  /* margin: 1rem; */
+  /* background: lightgoldenrodyellow; */
+  font-size: 1.2rem;
+
+}
+
+.mark a{
+  color: red;
+  font-size: 1.8rem;
+  font-weight: 1000;
+}
+.score-container{
+  /* width: 100dvw; */
+  height: max-content;
+  /* overflow-x: hidden; */
+  /* overflow-y: auto; */
   /* background: aqua; */
   position: relative;
   display: flex;
   flex-direction: column;
   /* justify-content: center; */
-  align-items: start;
+  align-items: center;
+  
+  /* background: rgb(238, 17, 17); */
+  gap: 1rem;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+
+}
+
+.score-container ul{
+  height: max-content;
+  width: 90%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  
+  
+  
 }
 
 .score-container li{
-  width: 40dvw;
+  width: 90%;
   height: auto;
   /* background: violet; */
-  margin: 1rem;
+  /* margin: 1rem; */
   font-size: 25px;
-
-}
-
-button{
   display: flex;
-  position:fixed;
-  top: 10%;
-  right: 10%;
-  height: 3rem;
-  border-radius: .5rem;
-  font-size: larger;
-  text-align: center;
-  justify-content: center;
-  align-items: center;
-  background: rgb(0, 162, 255);
-  color: white;
-  border: none;
-  cursor: pointer;
-  z-index: 100;
-
-  padding: 20px;
-  transition: .2s ease-in-out;
 
 }
 
-button:hover{
+
+
+.navbar button:hover{
   scale: .97;
 }
