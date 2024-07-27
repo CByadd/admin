@@ -4,13 +4,15 @@
   padding: 0;
   box-sizing: 0;
   -webkit-tap-highlight-color:  rgba(255, 255, 255, 0);
+  font-family: trap;
 }
+
 
 
 
 @font-face {
   font-family: trap;
-  src: url(./Trap.otf);
+  src: url(./../public/Trap.otf);
 }
 
 body{
@@ -38,6 +40,7 @@ body{
   background: white;
   overflow-x: hidden;
   position: relative;
+  font-family: trap;
 
 }
 
