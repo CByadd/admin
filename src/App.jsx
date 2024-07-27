@@ -67,10 +67,12 @@ function App() {
     <div className="maincontainer">
       <div className="navbar">
         <h1>Real-Time Scores</h1>
+        <span>
         <button onClick={downloadScores}>Download Marks</button>
         <button onClick={toggleKeepAlive}>
           {intervalId ? "Stop Keeping Server Alive" : "Keep Server Alive"}
         </button>
+        </span>
       </div>
       <p>Total Scores Registered: {scores.length}</p>
 
