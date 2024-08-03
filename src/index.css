@@ -12,7 +12,7 @@
 
 @font-face {
   font-family: trap;
-  src: url(./../public/Trap.otf);
+  src: url(/Trap.otf);
 }
 
 body{
@@ -111,18 +111,18 @@ body{
   border-radius: 10px;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
   border: 2px solid black;
   justify-content: space-between;
+  /* height: 200px; */
 }
 
 .detailsbox h4{
   font-size: 1rem;
-  /* margin-bottom: 1rem; */
+  margin-bottom: 1rem;
   display: flex;
   position: relative;
   align-items: center;
-  justify-content: center;
+  /* justify-content: center; */
 }
 
 .name-box{
@@ -327,5 +327,35 @@ width: max-content;
   .login-status-button p{
     font-size: 1.2rem;
   }
+
+  .score-container li{
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .name-box{
+    width: max-content;
+    flex-direction: column;
+    /* background: lightpink; */
+    gap: 1rem;
+    
+  }
+
+  .name-box span{
+    display: flex;
+    /* background: red; */
+    width: 100%;
+    justify-content: left;
+  }
+
+  .detailsbox h4{
+    justify-content: safe;
+  }
+
+  .name-box{
+    align-items: flex-start;
+  }
+
+
 
 }
