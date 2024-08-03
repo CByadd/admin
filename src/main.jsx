@@ -6,7 +6,7 @@ import UD from './UD';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <>
-    {/* <App /> */}
-    <UD/>
+    <App />
+    {/* <UD/> */}
   </>,
 )

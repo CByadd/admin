@@ -1,12 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { io } from "socket.io-client";
 import * as XLSX from "xlsx";
+import { FaUser, FaUserSlash, FaDownload } from "react-icons/fa";
+import { FiServer } from "react-icons/fi";
+import { LuServerOff } from "react-icons/lu";
 
 const socket = io("https://backend-server-1-xws8.onrender.com");
 
 function App() {
   const [scores, setScores] = useState([]);
   const [intervalId, setIntervalId] = useState(null);
+  const [isLoginEnabled, setIsLoginEnabled] = useState(true);
 
   useEffect(() => {
     socket.on("connect", () => {
@@ -25,12 +29,19 @@ function App() {
             score: data.value,
           },
         ]);
+        // Emit a score confirmation back to the client
+        socket.emit("scoreConfirmation", data);
       }
     });
 
     socket.on("disconnect", () => {
       console.log("Socket.IO Client Disconnected");
     });
+
+    fetch("https://backend-server-1-xws8.onrender.com/login-status")
+      .then((response) => response.json())
+      .then((data) => setIsLoginEnabled(data.isLoginEnabled))
+      .catch((error) => console.error("Error fetching login status:", error));
 
     return () => {
       socket.off("score");
@@ -58,30 +69,75 @@ function App() {
           .then((response) => response.text())
           .then((data) => console.log("Server response:", data))
           .catch((error) => console.error("Error:", error));
-      }, 15000); // Sends a request every 60 seconds
+      }, 15000); // Sends a request every 15 seconds
       setIntervalId(id);
     }
+  };
+
+  const toggleLoginStatus = () => {
+    fetch("https://backend-server-1-xws8.onrender.com/toggle-login", {
+      method: "POST",
+    })
+      .then((response) => response.json())
+      .then((data) => setIsLoginEnabled(data.isLoginEnabled))
+      .catch((error) => console.error("Error toggling login status:", error));
   };
 
   return (
     <div className="maincontainer">
       <div className="navbar">
-        <h1>Real-Time Scores</h1>
+        <h1>12th Physics Admin App</h1>
         <span>
-        <button onClick={downloadScores}>Download Marks</button>
-        <button onClick={toggleKeepAlive}>
-          {intervalId ? "Stop Keeping Server Alive" : "Keep Server Alive"}
-        </button>
+          <button className="download-button" onClick={downloadScores}>
+            <FaDownload className="download-icon" />
+            <p>Download Marks </p>
+            <img src="/excel.png" alt="excel" />
+          </button>
+          <button
+            className={`keep-alive-button ${intervalId ? "active" : "inactive"}`}
+            onClick={toggleKeepAlive}
+          >
+            {intervalId ? (
+              <>
+                <FiServer className="keep-alive-icon" />
+                <p>Server Started</p>
+              </>
+            ) : (
+              <>
+                <LuServerOff className="keep-alive-icon" />
+                <p>Server is Down</p>
+              </>
+            )}
+          </button>
+          <button
+            className={`login-status-button ${isLoginEnabled ? "enabled" : "disabled"}`}
+            onClick={toggleLoginStatus}
+          >
+            {isLoginEnabled ? (
+              <FaUser className="login-status-icon" />
+            ) : (
+              <FaUserSlash className="login-status-icon" />
+            )}
+            <div className="login-status-subtext">
+              <p>{isLoginEnabled ? "Login Enabled" : "Login Disabled"}</p>
+            </div>
+          </button>
         </span>
       </div>
-      <p>Total Scores Registered: {scores.length}</p>
+      
+      <p  className="tdeatails"><span>Total Marks Registered:</span> <span className="tscore"> {scores.length}</span></p>
+    
 
       <ul className="score-container">
         {scores.map((score, index) => (
           <li key={index} className="detailsbox">
             <h4>{score.appname}</h4>
-            <p>{score.name} <span>{score.std}</span></p>
-            <p className="mark"><a>{score.score}</a> /15</p>
+            <p className="name-box">
+              {score.name} <span>{score.std}</span>
+            </p>
+            <p className="mark">
+              <a>{score.score}</a> /15
+            </p>
           </li>
         ))}
       </ul>

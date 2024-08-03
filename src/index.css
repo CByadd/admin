@@ -53,11 +53,11 @@ body{
   display: flex;
   width: 90%;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   margin: 1rem;
-  height: 80px;
+  height: max-content;
   /* background: cyan; */
-  position: sticky;
+  /* position: sticky; */
   top: 0;
   flex-wrap: wrap;
   margin-bottom: 1rem;
@@ -73,15 +73,20 @@ body{
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100%;
+  height: max-content;
   /* background: lightcoral; */
   gap: 1rem;
+  margin-top: 1rem;
   margin-bottom: 1rem;
+  /* flex-wrap: wrap;
+
+   */
+   /* flex-direction: column; */
 }
 
 .navbar span button{
-  width: 40%;
-  height: 70%;
+  width: max-content;
+  height: 4rem;
   border-radius: 10px;
   border: none;
   font-size: .9rem;
@@ -90,7 +95,10 @@ body{
   color: white;
   transition: .3s ease;
   cursor: pointer;
+  padding: 1rem;
 }
+
+
 
 
 
@@ -105,15 +113,34 @@ body{
   flex-direction: column;
   gap: 1rem;
   border: 2px solid black;
+  justify-content: space-between;
 }
 
 .detailsbox h4{
   font-size: 1rem;
   /* margin-bottom: 1rem; */
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+}
+
+.name-box{
+  width: 40%;
+display: flex;
+justify-content: space-between;
+padding-right: 30%;
+align-items: center;
+text-align: center;
 }
 
 .detailsbox p span{
 font-size: large;
+display: flex;
+align-items: center;
+justify-content: space-around;
+width: max-content;
+
 }
 
 .mark{
@@ -129,7 +156,7 @@ font-size: large;
   font-weight: 1000;
 }
 .score-container{
-  /* width: 100dvw; */
+  width: 90%;
   height: max-content;
   /* overflow-x: hidden; */
   /* overflow-y: auto; */
@@ -149,7 +176,7 @@ font-size: large;
 
 .score-container ul{
   height: max-content;
-  width: 90%;
+  /* width: 100%; */
   display: flex;
   justify-content: center;
   align-items: center;
@@ -160,17 +187,145 @@ font-size: large;
 }
 
 .score-container li{
-  width: 90%;
+  /* width: 100%; */
   height: auto;
   /* background: violet; */
   /* margin: 1rem; */
   font-size: 25px;
   display: flex;
+  flex-direction: row;
 
 }
 
 
 
-.navbar span button:hover{
-  scale: .97;
+
+
+.keep-alive-button.active {
+  background-color: green;
+}
+
+.keep-alive-button.inactive {
+  background-color: red;
+}
+
+.login-status-button.enabled {
+  background-color: green;
+}
+
+.login-status-button.disabled {
+  background-color: red;
+}
+
+.login-status-button{
+  display: flex;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+  text-align: center;
+  
+}
+
+
+.login-status-icon{
+  font-size: 1.5rem;
+  transition: .2s ease;
+}
+.login-status-button p{
+  font-size: 1rem;
+}
+
+.download-button{
+  display: flex;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.download-icon{
+  font-size: 1.5rem;
+}
+
+.download-button p{
+  font-size: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.download-button img{
+  max-height: 90%;
+}
+
+.keep-alive-button{
+  display: flex;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+}
+
+.keep-alive-icon{
+  font-size: 1.5rem;
+}
+
+.keep-alive-button p{
+  font-size: 1rem;
+}
+
+
+
+.tdeatails{
+  background: rgb(255, 255, 255);
+  width: 90%;
+  display: flex;
+  align-items: center;
+  justify-content:center;
+  height: 3.5rem;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  gap: 1rem;
+  webkit-box-shadow: 1px 3px 49px 0px rgba(0,0,0,0.75);
+  -moz-box-shadow: 1px 3px 49px 0px rgba(0,0,0,0.75);
+  box-shadow: 1px 3px 49px 0px rgba(0,0,0,0.75);
+
+}
+
+
+
+.tscore{
+  color: red;
+  font-size: 1.4rem;
+}
+
+
+@media only screen and (max-width: 700px){
+
+  .navbar{
+    justify-content: center;
+  }
+
+  .navbar span{
+    flex-direction: column;
+  }
+
+  .navbar span button{
+    width: 100%;
+  }
+  .download-button p{
+    font-size: 1.2rem;
+  }
+
+  .keep-alive-button p{
+    font-size: 1.2rem;
+  }
+
+  .login-status-button p{
+    font-size: 1.2rem;
+  }
+
 }
